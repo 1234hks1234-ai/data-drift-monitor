@@ -7,10 +7,12 @@ st.set_page_config(page_title="Data Drift Monitor", layout="wide")
 st.title("📊 Data Drift Monitor")
 st.caption("Monitoring feature drift between old and new transaction data (Credit Card Fraud dataset)")
 
-# --- load data ---
-old_data = pd.read_csv("data/old_data.csv")
-new_data = pd.read_csv("data/new_data.csv")
-report = pd.read_csv("data/drift_report.csv")
+import pandas as pd
+
+# Load data
+old_data = pd.read_csv("old_data.csv.gz", compression="gzip")
+new_data = pd.read_csv("new_data.csv")
+report = pd.read_csv("drift_report.csv")
 
 # --- summary metrics at the top ---
 col1, col2, col3, col4 = st.columns(4)
